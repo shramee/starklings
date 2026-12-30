@@ -54,7 +54,7 @@ fn solutions_pass(name: &str, exercises: Vec<Exercise>) {
     assert!(!exercises.is_empty());
     Command::cargo_bin("starklings")
         .unwrap()
-        .args(["verify", "--stark"])
+        .args(["verify", "--pre-stark"])
         .current_dir(solutions_folder(name, &exercises))
         .assert()
         .success();
@@ -86,6 +86,21 @@ fn unsolved_exercises_fail_on_the_missing_piece(exercises: Vec<Exercise>) {
 
 fn is_stwo(path: &str) -> bool {
     path.contains("stark_stwo")
+}
+
+#[test]
+fn the_maths_exercises_are_optional() {
+    let first = |flag: &str| {
+        let output = Command::cargo_bin("starklings")
+            .unwrap()
+            .args(["list", "--names", flag])
+            .output()
+            .unwrap();
+        let names = String::from_utf8(output.stdout).unwrap();
+        names.lines().next().unwrap().to_string()
+    };
+    assert_eq!(first("--pre-stark"), "field1");
+    assert_eq!(first("--stark"), "trace1");
 }
 
 #[test]
