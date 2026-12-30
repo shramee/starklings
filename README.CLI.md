@@ -79,10 +79,10 @@ A track of Rust exercises that follows the book "STARKs by Hand": the ideas behi
 cargo run -r --bin starklings watch --stark
 ```
 
-That starts at the trace. To begin with the maths (fields, polynomials, domains) and then carry on into the STARK exercises, use `--pre-stark`:
+That starts at the trace. To begin with the maths (fields, polynomials, domains) and then carry on into the STARK exercises, use `--stark-pre`:
 
 ```sh
-cargo run -r --bin starklings watch --pre-stark
+cargo run -r --bin starklings watch --stark-pre
 ```
 
 `list` and `verify` take the same two flags. `run`, `hint` and `reset` take an exercise name, and so does `watch`, to start anywhere.
