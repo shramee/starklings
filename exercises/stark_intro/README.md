@@ -1,6 +1,6 @@
 # STARK intro
 
-The pieces a STARK is made of, one per exercise: the trace, constraints as divisions, Merkle trees, Fiat-Shamir, DEEP and folding. The maths behind them is in `pre_stark`.
+The pieces a STARK is made of, one per exercise: the trace, constraints as divisions, Merkle trees, Fiat-Shamir, DEEP and folding. The maths behind them is in `stark_pre`.
 
 Each exercise names its chapter of "STARKs by Hand". They use the book's numbers, and each one can be solved on its own: ready code comes from `runner-stark/`.
 

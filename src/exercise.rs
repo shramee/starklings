@@ -100,8 +100,8 @@ impl Exercise {
     }
 
     // The maths that comes before the STARK exercises.
-    pub fn is_pre_stark(&self) -> bool {
-        self.path.iter().any(|part| part == "pre_stark")
+    pub fn is_stark_pre(&self) -> bool {
+        self.path.iter().any(|part| part == "stark_pre")
     }
 
     pub fn build(&self) -> anyhow::Result<String> {

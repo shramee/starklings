@@ -12,7 +12,6 @@ rust-project.json
 *.iml
 *.o
 solutions/*
-!solutions/pre_stark/
 !solutions/stark_*/
 **/runner-crate/src/lib.cairo
 **/runner-stark/tests/exercise.rs
