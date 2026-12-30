@@ -715,3 +715,85 @@ path = "exercises/stark_intro/fri2.rs"
 mode = "test"
 hint = """
 values[i] pairs with values[i + half]. The new point is points[i] squared."""
+
+# BUILD YOUR STARK (Rust)
+
+[[exercises]]
+name = "toy1"
+path = "exercises/stark_toy/toy1.rs"
+mode = "test"
+hint = """
+Four calls in a row: interpolate(&trace_domain(), rows), eval at each x of
+eval_domain(), pairs, merkle_tree. `root` reads the top of the tree."""
+
+[[exercises]]
+name = "toy2"
+path = "exercises/stark_toy/toy2.rs"
+mode = "test"
+hint = """
+step = shift(t, 22) - (t*t + 1), with minus one written as scale(.., 96).
+Divide step by z_step() and t - output by [sub(0, 75), 1]."""
+
+[[exercises]]
+name = "toy3"
+path = "exercises/stark_toy/toy3.rs"
+mode = "test"
+hint = """
+Compute the two fractions as in Chapter 11: (tgz - tz^2 - 1) * inv(Z_step(z)) and
+(tz - output) * inv(z - 75), then add alpha times the second."""
+
+[[exercises]]
+name = "toy4"
+path = "exercises/stark_toy/toy4.rs"
+mode = "test"
+hint = """
+Three quotients, each mul(sub(value, claimed), inv(sub(x, point))). The point is
+z for a and c, and 22z for b."""
+
+[[exercises]]
+name = "toy5"
+path = "exercises/stark_toy/toy5.rs"
+mode = "test"
+hint = """
+First layer: fold_pair(d[i], f0[i], f0[i + 8], beta0). Second layer: the points
+are d[i]^2 and the partner of i is i + 4."""
+
+[[exercises]]
+name = "toy6"
+path = "exercises/stark_toy/toy6.rs"
+mode = "test"
+hint = """
+Follow the list at the top line by line. Each `tr.say` comes before the dice that
+depend on it. tr.draw(97) is a number, outside()[tr.draw(len) as usize] is z."""
+
+[[exercises]]
+name = "toy7"
+path = "exercises/stark_toy/toy7.rs"
+mode = "test"
+hint = """
+`replay` is the prover's conversation again, with the proof's values in place of
+computed ones. `check_surprise` is one comparison with `composition_at`."""
+
+[[exercises]]
+name = "toy8"
+path = "exercises/stark_toy/toy8.rs"
+mode = "test"
+hint = """
+Start with the number of openings. Then loop over
+dice.spots.iter().zip(&proof.queries)."""
+
+[[exercises]]
+name = "toy9"
+path = "exercises/stark_toy/toy9.rs"
+mode = "test"
+hint = """
+Pick any roots and tz = tgz = 0. Say the roots in order, drawing alpha after the
+first and z after the second. Set cz = composition_at(...). queries is empty."""
+
+[[exercises]]
+name = "toy10"
+path = "exercises/stark_toy/toy10.rs"
+mode = "test"
+hint = """
+Write `prove` first and run the tests: the first one checks every number against
+the book. In `verify`, check the number of openings before the loop."""
