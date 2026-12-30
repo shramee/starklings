@@ -72,6 +72,16 @@ Got all that? Great! To get started, run `starklings watch` in order to get the
 first exercise. Make sure to have your editor open!
 ```
 
+## STARK exercises
+
+A track of Rust exercises that follows the book "STARKs by Hand": the ideas behind a STARK, one per exercise.
+
+```sh
+cargo run -r --bin starklings watch --stark
+```
+
+`list --stark` shows them, `verify --stark` checks them, and `run`, `hint` and `reset` take their names.
+
 ## VSCode extension & language server
 
 In order to have syntax highlighting and language server features, you will need to install the Cairo Language Server. The instructions available in the [Cairo repository](https://github.com/starkware-libs/cairo/tree/main/vscode-cairo)
