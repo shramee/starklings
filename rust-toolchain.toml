@@ -1,0 +1,3 @@
+# rustup installs and uses this version for every cargo command in the repo.
+[toolchain]
+channel = "1.80.1"

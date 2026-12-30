@@ -606,11 +606,11 @@ hint = """
 Is there maybe a decorator that annotates that a module is a component? 🤔🤔🤔
 """
 
-# STARK INTRO (Rust)
+# PRE-STARK: THE MATHS (Rust)
 
 [[exercises]]
 name = "field1"
-path = "exercises/stark_intro/field1.rs"
+path = "exercises/pre_stark/field1.rs"
 mode = "test"
 hint = """
 `%` gives the remainder. For `sub`, add P before subtracting so the value never
@@ -618,10 +618,43 @@ drops below zero."""
 
 [[exercises]]
 name = "field2"
-path = "exercises/stark_intro/field2.rs"
+path = "exercises/pre_stark/field2.rs"
 mode = "test"
 hint = """
 `pow` is a loop with `mul`. `inv` is one line: a^(P-2) * a = a^(P-1) = 1."""
+
+[[exercises]]
+name = "poly1"
+path = "exercises/pre_stark/poly1.rs"
+mode = "test"
+hint = """
+Go through the coefficients from last to first: total = add(mul(total, x), c)."""
+
+[[exercises]]
+name = "poly2"
+path = "exercises/pre_stark/poly2.rs"
+mode = "test"
+hint = """
+Two nested loops. Inside, multiply `term` by [sub(0, xs[j]), 1] and scale it by
+inv(sub(xs[i], xs[j])). Skip j == i."""
+
+[[exercises]]
+name = "domain1"
+path = "exercises/pre_stark/domain1.rs"
+mode = "test"
+hint = """
+`order` searches n = 1, 2, 3, ... for the first pow(a, n) == 1. Both domains are
+lists of powers."""
+
+[[exercises]]
+name = "division1"
+path = "exercises/pre_stark/division1.rs"
+mode = "test"
+hint = """
+For p = [c0, c1, c2], start with carry = c2, then carry * a + c1, then
+carry * a + c0. The last carry is r; the others are q, highest first."""
+
+# STARK INTRO (Rust)
 
 [[exercises]]
 name = "trace1"
@@ -630,37 +663,6 @@ mode = "test"
 hint = """
 Each new row is add(mul(x, x), 1) of the row before. For `is_valid`, check every
 neighbouring pair and then the last row."""
-
-[[exercises]]
-name = "poly1"
-path = "exercises/stark_intro/poly1.rs"
-mode = "test"
-hint = """
-Go through the coefficients from last to first: total = add(mul(total, x), c)."""
-
-[[exercises]]
-name = "poly2"
-path = "exercises/stark_intro/poly2.rs"
-mode = "test"
-hint = """
-Two nested loops. Inside, multiply `term` by [sub(0, xs[j]), 1] and scale it by
-inv(sub(xs[i], xs[j])). Skip j == i."""
-
-[[exercises]]
-name = "domain1"
-path = "exercises/stark_intro/domain1.rs"
-mode = "test"
-hint = """
-`order` searches n = 1, 2, 3, ... for the first pow(a, n) == 1. Both domains are
-lists of powers."""
-
-[[exercises]]
-name = "division1"
-path = "exercises/stark_intro/division1.rs"
-mode = "test"
-hint = """
-For p = [c0, c1, c2], start with carry = c2, then carry * a + c1, then
-carry * a + c0. The last carry is r; the others are q, highest first."""
 
 [[exercises]]
 name = "constraint1"

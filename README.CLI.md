@@ -6,8 +6,7 @@ An interactive tutorial to get you up and running with Cairo and Starknet
 
 ## Setup and run
 
-Make sure you have Rust and Cargo installed with the `default` toolchain.  
-With rustup 
+Install Rust with rustup. It picks up the Rust version from `rust-toolchain.toml` and installs it on the first `cargo` command.
 ```sh
 curl https://sh.rustup.rs -sSf | sh -s
 ```
@@ -80,7 +79,13 @@ A track of Rust exercises that follows the book "STARKs by Hand": the ideas behi
 cargo run -r --bin starklings watch --stark
 ```
 
-`list --stark` shows them, `verify --stark` checks them, and `run`, `hint` and `reset` take their names.
+That starts at the trace. To begin with the maths (fields, polynomials, domains) and then carry on into the STARK exercises, use `--pre-stark`:
+
+```sh
+cargo run -r --bin starklings watch --pre-stark
+```
+
+`list` and `verify` take the same two flags. `run`, `hint` and `reset` take an exercise name, and so does `watch`, to start anywhere.
 
 ## VSCode extension & language server
 
