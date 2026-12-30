@@ -1,0 +1,17 @@
+[[exercises]]
+name = "cairoPass"
+path = "compilePass.cairo"
+mode = "run"
+hint = ""
+
+[[exercises]]
+name = "rustPass"
+path = "testPass.rs"
+mode = "test"
+hint = ""
+
+[[exercises]]
+name = "rustTodo"
+path = "testTodo.rs"
+mode = "test"
+hint = ""

@@ -13,3 +13,5 @@ rust-project.json
 *.o
 solutions/
 **/runner-crate/src/lib.cairo
+**/runner-stark/tests/exercise.rs
+**/runner-stwo/tests/exercise.rs
