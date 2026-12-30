@@ -44,7 +44,8 @@ fn reset_no_exercise() {
 
 #[test]
 fn all_exercises_require_confirmation() {
-    for exercise in glob("exercises/**/*.cairo").unwrap() {
+    let cairo = glob("exercises/**/*.cairo").unwrap();
+    for exercise in cairo.chain(glob("exercises/**/*.rs").unwrap()) {
         let path = exercise.unwrap();
         if path.file_name().unwrap() == "mod.cairo" {
             continue;
@@ -187,4 +188,27 @@ fn run_cairo_single_test_failure() {
         .current_dir("tests/fixture/cairo/")
         .assert()
         .code(1);
+}
+
+#[test]
+#[serial]
+fn run_rust_single_test_success() {
+    Command::cargo_bin("starklings")
+        .unwrap()
+        .args(["run", "rustPass"])
+        .current_dir("tests/fixture/rust/")
+        .assert()
+        .success();
+}
+
+#[test]
+#[serial]
+fn run_rust_single_test_failure() {
+    Command::cargo_bin("starklings")
+        .unwrap()
+        .args(["run", "rustTodo"])
+        .current_dir("tests/fixture/rust/")
+        .assert()
+        .code(1)
+        .stdout(predicates::str::contains("not yet implemented"));
 }

@@ -23,6 +23,7 @@ mod ui;
 mod exercise;
 mod project;
 mod run;
+mod rust;
 mod scarb;
 mod utils;
 mod verify;
@@ -407,7 +408,10 @@ fn watch(exercises: &[Exercise]) -> notify::Result<WatchStatus> {
         match rx.recv_timeout(Duration::from_secs(1)) {
             Ok(event) => match event {
                 DebouncedEvent::Create(b) | DebouncedEvent::Chmod(b) | DebouncedEvent::Write(b) => {
-                    if b.extension() == Some(OsStr::new("cairo")) && b.exists() {
+                    let is_source = [OsStr::new("cairo"), OsStr::new("rs")]
+                        .iter()
+                        .any(|ext| b.extension() == Some(*ext));
+                    if is_source && b.exists() {
                         let filepath = b.as_path().canonicalize().unwrap();
                         let pending_exercises = exercises
                             .iter()

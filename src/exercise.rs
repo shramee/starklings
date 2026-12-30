@@ -7,6 +7,7 @@ use std::io::Read;
 use std::path::PathBuf;
 use std::process::{self};
 
+use crate::rust::cargo_test;
 use crate::scarb::{scarb_build, scarb_run, scarb_test};
 
 const I_AM_DONE_REGEX: &str = r"(?m)^\s*///?\s*I\s+AM\s+NOT\s+DONE";
@@ -93,15 +94,29 @@ impl Drop for FileHandle {
 }
 
 impl Exercise {
+    // Rust exercises make up the STARK track; all others are Cairo.
+    pub fn is_rust(&self) -> bool {
+        self.path.extension().is_some_and(|ext| ext == "rs")
+    }
+
     pub fn build(&self) -> anyhow::Result<String> {
+        if self.is_rust() {
+            return cargo_test(&self.path, true);
+        }
         scarb_build(&self.path)
     }
 
     pub fn run(&self) -> anyhow::Result<String> {
+        if self.is_rust() {
+            return cargo_test(&self.path, false);
+        }
         scarb_run(&self.path)
     }
 
     pub fn test(&self) -> anyhow::Result<String> {
+        if self.is_rust() {
+            return cargo_test(&self.path, false);
+        }
         scarb_test(&self.path)
     }
 
