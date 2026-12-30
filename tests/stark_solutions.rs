@@ -54,7 +54,7 @@ fn solutions_pass(name: &str, exercises: Vec<Exercise>) {
     assert!(!exercises.is_empty());
     Command::cargo_bin("starklings")
         .unwrap()
-        .args(["verify", "--pre-stark"])
+        .args(["verify", "--stark-pre"])
         .current_dir(solutions_folder(name, &exercises))
         .assert()
         .success();
@@ -99,7 +99,7 @@ fn the_maths_exercises_are_optional() {
         let names = String::from_utf8(output.stdout).unwrap();
         names.lines().next().unwrap().to_string()
     };
-    assert_eq!(first("--pre-stark"), "field1");
+    assert_eq!(first("--stark-pre"), "field1");
     assert_eq!(first("--stark"), "trace1");
 }
 
