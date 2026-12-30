@@ -797,3 +797,59 @@ mode = "test"
 hint = """
 Write `prove` first and run the tests: the first one checks every number against
 the book. In `verify`, check the number of openings before the loop."""
+
+# STWO (Rust, nightly)
+
+[[exercises]]
+name = "stwo1"
+path = "exercises/stark_stwo/stwo1.rs"
+mode = "test"
+hint = """
+The rows are four values repeated with `.repeat(4)`. `to_column` is three lines: reorder
+in place, take CanonicCoset::new(LOG_ROWS).circle_domain(), build the evaluation."""
+
+[[exercises]]
+name = "stwo2"
+path = "exercises/stark_stwo/stwo2.rs"
+mode = "test"
+hint = """
+Take `is_last` and `[now, next]` from eval, add the two constraints from the comment
+at the top, and return eval. `one.clone()` lets you use `one` twice."""
+
+[[exercises]]
+name = "stwo3"
+path = "exercises/stark_stwo/stwo3.rs"
+mode = "test"
+hint = """
+proven_bits is the formula in the comment. With pow_bits 20 and log blowup 2, each
+query adds one bit, so 100 bits needs 80 queries."""
+
+[[exercises]]
+name = "stwo4"
+path = "exercises/stark_stwo/stwo4.rs"
+mode = "test"
+hint = """
+config.mix_into(&mut channel), then channel.mix_u32s with LOG_ROWS and output.0."""
+
+[[exercises]]
+name = "stwo5"
+path = "exercises/stark_stwo/stwo5.rs"
+mode = "test"
+hint = """
+Loop over [to_column(is_last), to_column(rows)], giving each its own tree_builder.
+`channel` is `&mut start_transcript(config(), output)`."""
+
+[[exercises]]
+name = "stwo6"
+path = "exercises/stark_stwo/stwo6.rs"
+mode = "test"
+hint = """
+One `if` that returns Err, then verify_any_selector(SquarePlusOne { output }, ...)."""
+
+[[exercises]]
+name = "stwo7"
+path = "exercises/stark_stwo/stwo7.rs"
+mode = "test"
+hint = """
+Follow the six steps at the top. Both the transcript and the CommitmentSchemeVerifier
+take config(), the verifier's own."""
