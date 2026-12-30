@@ -33,7 +33,7 @@ fn solutions_folder(name: &str, exercises: &[Exercise]) -> PathBuf {
     let folder = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
     let _ = fs::remove_dir_all(&folder);
     fs::create_dir_all(&folder).unwrap();
-    for part in ["solutions", "runner-stark"] {
+    for part in ["solutions", "runner-stark", "runner-stwo"] {
         symlink(repo.join(part), folder.join(part)).unwrap();
     }
     let info: String = exercises
@@ -84,6 +84,10 @@ fn unsolved_exercises_fail_on_the_missing_piece(exercises: Vec<Exercise>) {
     }
 }
 
+fn is_stwo(path: &str) -> bool {
+    path.contains("stark_stwo")
+}
+
 #[test]
 fn the_maths_exercises_are_optional() {
     let first = |flag: &str| {
@@ -102,11 +106,26 @@ fn the_maths_exercises_are_optional() {
 #[test]
 #[serial]
 fn stark_solutions_pass() {
-    solutions_pass("stark", rust_exercises(|_| true));
+    solutions_pass("stark", rust_exercises(|path| !is_stwo(path)));
 }
 
 #[test]
 #[serial]
 fn stark_exercises_need_solving() {
-    unsolved_exercises_fail_on_the_missing_piece(rust_exercises(|_| true));
+    unsolved_exercises_fail_on_the_missing_piece(rust_exercises(|path| !is_stwo(path)));
+}
+
+// Stwo needs its own nightly and takes a while to build: run these with `-- --ignored`.
+#[test]
+#[serial]
+#[ignore]
+fn stwo_solutions_pass() {
+    solutions_pass("stwo", rust_exercises(is_stwo));
+}
+
+#[test]
+#[serial]
+#[ignore]
+fn stwo_exercises_need_solving() {
+    unsolved_exercises_fail_on_the_missing_piece(rust_exercises(is_stwo));
 }

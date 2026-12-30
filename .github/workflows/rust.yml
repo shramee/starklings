@@ -20,3 +20,23 @@ jobs:
         run: cargo build --verbose
       - name: Run tests
         run: cargo test --verbose
+
+  stwo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Rust v1.80.1
+        run: rustup default 1.80.1
+      - name: Install the Stwo toolchain
+        working-directory: runner-stwo
+        run: rustup toolchain install
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+            runner-stwo/target
+          key: stwo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'runner-stwo/Cargo.lock', 'runner-stwo/rust-toolchain.toml') }}
+      - name: Run the Stwo solutions
+        run: cargo test --test stark_solutions stwo -- --ignored

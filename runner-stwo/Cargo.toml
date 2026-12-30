@@ -1,0 +1,23 @@
+# Ready code for the Stwo exercises. starklings tests each exercise as tests/exercise.rs.
+[package]
+name = "stwo-kit"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+stwo = { version = "=2.3.0", features = ["prover"] }
+stwo-constraint-framework = { version = "=2.3.0", features = ["prover"] }
+num-traits = "0.2"
+
+# Proving in an unoptimized build is slow.
+[profile.dev.package."*"]
+opt-level = 3
+
+[lints.rust]
+# An unsolved exercise compiles quietly, so the failing test is what shows.
+unused_variables = "allow"
+unused_imports = "allow"
+unused_mut = "allow"
+dead_code = "allow"
+
+[workspace]
