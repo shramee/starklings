@@ -212,3 +212,21 @@ fn run_rust_single_test_failure() {
         .code(1)
         .stdout(predicates::str::contains("not yet implemented"));
 }
+
+#[test]
+fn lists_cairo_and_rust_tracks_separately() {
+    let list = |args: &[&str]| {
+        let output = Command::cargo_bin("starklings")
+            .unwrap()
+            .args(args)
+            .current_dir("tests/fixture/rust/")
+            .output()
+            .unwrap();
+        String::from_utf8(output.stdout).unwrap()
+    };
+
+    let cairo = list(&["list", "--names"]);
+    assert!(cairo.contains("cairoPass") && !cairo.contains("rustPass"));
+    let stark = list(&["list", "--names", "--stark"]);
+    assert!(stark.contains("rustPass") && !stark.contains("cairoPass"));
+}

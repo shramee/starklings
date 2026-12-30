@@ -60,7 +60,11 @@ enum Subcommands {
 #[derive(FromArgs, PartialEq, Debug)]
 #[argh(subcommand, name = "verify")]
 /// Verifies all exercises according to the recommended order
-struct VerifyArgs {}
+struct VerifyArgs {
+    #[argh(switch)]
+    /// verify the Rust STARK exercises instead of the Cairo ones
+    stark: bool,
+}
 
 #[derive(FromArgs, PartialEq, Debug)]
 #[argh(subcommand, name = "watch")]
@@ -71,6 +75,9 @@ struct WatchArgs {
     start: Option<String>,
     #[argh(switch, short = 's', description = "use solutions directory")]
     solutions: bool,
+    #[argh(switch)]
+    /// watch the Rust STARK exercises instead of the Cairo ones
+    stark: bool,
 }
 
 #[derive(FromArgs, PartialEq, Debug)]
@@ -125,6 +132,9 @@ struct ListArgs {
     #[argh(switch, short = 's')]
     /// display only exercises that have been solved
     solved: bool,
+    #[argh(switch)]
+    /// list the Rust STARK exercises instead of the Cairo ones
+    stark: bool,
 }
 
 #[derive(FromArgs, PartialEq, Debug)]
@@ -168,6 +178,7 @@ fn main() {
     });
     match command {
         Subcommands::List(subargs) => {
+            let exercises = track(exercises, subargs.stark);
             if !subargs.paths && !subargs.names {
                 println!("{:<17}\t{:<46}\t{:<7}", "Name", "Path", "Status");
             }
@@ -248,7 +259,8 @@ fn main() {
             println!("{}", exercise.hint);
         }
 
-        Subcommands::Verify(_subargs) => {
+        Subcommands::Verify(subargs) => {
+            let exercises = track(exercises, subargs.stark);
             verify(&exercises, (0, exercises.len())).unwrap_or_else(|_| std::process::exit(1));
         }
 
@@ -272,6 +284,12 @@ fn main() {
         }
 
         Subcommands::Watch(subargs) => {
+            // Starting at a Rust exercise selects its track.
+            let stark = subargs.stark
+                || exercises
+                    .iter()
+                    .any(|e| e.is_rust() && Some(&e.name) == subargs.start.as_ref());
+            exercises = track(exercises, stark);
             if subargs.solutions {
                 exercises = exercises_solution(exercises);
             }
@@ -305,6 +323,14 @@ fn main() {
             }
         }
     }
+}
+
+// The Cairo exercises and the Rust STARK exercises are separate tracks.
+fn track(exercises: Vec<Exercise>, stark: bool) -> Vec<Exercise> {
+    exercises
+        .into_iter()
+        .filter(|e| e.is_rust() == stark)
+        .collect()
 }
 
 fn exercises_solution(mut exercises: Vec<Exercise>) -> Vec<Exercise> {
@@ -361,7 +387,7 @@ fn find_exercise<'a>(name: &str, exercises: &'a [Exercise]) -> &'a Exercise {
     if name.eq("next") {
         exercises
             .iter()
-            .find(|e| !e.looks_done())
+            .find(|e| !e.is_rust() && !e.looks_done())
             .unwrap_or_else(|| {
                 println!("🎉 Congratulations! You have done all the exercises!");
                 println!("🔚 There are no more exercises to do next!");
