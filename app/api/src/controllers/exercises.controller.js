@@ -63,12 +63,14 @@ export const getAllExercises = async (req, res, next) => {
     throw { statusCode: 500, message: 'Error reading exercises info file' };
   }
   let result = toml.parse(response);
+  // The web app compiles with Scarb, so it offers the Cairo exercises only.
+  const exercises = result.exercises.filter(({ path }) => path.endsWith('.cairo'));
   let i = 1;
-  for (let exercise of result.exercises) {
+  for (let exercise of exercises) {
     exercise.exercise_order = i;
     i++;
   }
-  return res.json(result.exercises);
+  return res.json(exercises);
 };
 
 export const getExercise = async (req, res) => {
