@@ -74,13 +74,15 @@ first exercise. Make sure to have your editor open!
 
 ## STARK exercises
 
-A track of Rust exercises that follows the book "STARKs by Hand": the ideas behind a STARK, one per exercise.
+A track of Rust exercises that follows the book "STARKs by Hand": the ideas behind a STARK, then a small STARK built from scratch, then the same claim proved with Stwo.
 
 ```sh
 cargo run -r --bin starklings watch --stark
 ```
 
 `list --stark` shows them, `verify --stark` checks them, and `run`, `hint` and `reset` take their names.
+
+The Stwo exercises (`stwo1` to `stwo7`) use the nightly pinned in `runner-stwo/rust-toolchain.toml`, which rustup installs. Their first build takes a few minutes. The other exercises build on stable.
 
 ## VSCode extension & language server
 
