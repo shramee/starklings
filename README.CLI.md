@@ -6,8 +6,7 @@ An interactive tutorial to get you up and running with Cairo and Starknet
 
 ## Setup and run
 
-Make sure you have Rust and Cargo installed with the `default` toolchain.  
-With rustup 
+Install Rust with rustup. It picks up the Rust version from `rust-toolchain.toml` and installs it on the first `cargo` command.
 ```sh
 curl https://sh.rustup.rs -sSf | sh -s
 ```
