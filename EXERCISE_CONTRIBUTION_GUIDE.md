@@ -163,12 +163,14 @@ With this guide and the quick edit buttons, you can now easily add and edit Star
 
 ## Rust exercises
 
-Rust exercises are `.rs` files listed in `info.toml` with the same fields as Cairo ones. Each is tested as `tests/exercise.rs` of a runner package and can use that package's library:
+Rust exercises are `.rs` files listed in `info.toml` with the same fields as Cairo ones. Each is tested as a test target of a runner package and can use that package's library:
 
 | Exercise folder | Runner package | Toolchain |
 |---|---|---|
 | `exercises/stark_stwo/` | `runner-stwo/` | pinned in its `rust-toolchain.toml` |
 | any other | `runner-stark/` | the one that runs starklings |
+
+An exercise is included into the test target with `include!`, so it starts with plain `//` comments, not `//!`.
 
 Leave `todo!()` where the learner writes code, so that the exercise compiles and its tests fail until it is solved. Add the solution under the same path in `solutions/`.
 
