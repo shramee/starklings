@@ -11,7 +11,8 @@ rust-project.json
 !.vscode/extensions.json
 *.iml
 *.o
-solutions/
+solutions/*
+!solutions/stark_*/
 **/runner-crate/src/lib.cairo
 **/runner-stark/tests/exercise.rs
 **/runner-stwo/tests/exercise.rs

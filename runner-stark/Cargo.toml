@@ -1,0 +1,17 @@
+# Ready code for the STARK exercises. starklings tests each exercise as tests/exercise.rs.
+[package]
+name = "stark-kit"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha2 = "0.10"
+
+[lints.rust]
+# An unsolved exercise compiles quietly, so the failing test is what shows.
+unused_variables = "allow"
+unused_imports = "allow"
+unused_mut = "allow"
+dead_code = "allow"
+
+[workspace]

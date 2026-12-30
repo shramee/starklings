@@ -605,3 +605,115 @@ mode = "test"
 hint = """
 Is there maybe a decorator that annotates that a module is a component? 🤔🤔🤔
 """
+
+# STARK PRE: THE MATHS (Rust)
+
+[[exercises]]
+name = "field1"
+path = "exercises/stark_pre/field1.rs"
+mode = "test"
+hint = """
+`%` gives the remainder. For `sub`, add P before subtracting so the value never
+drops below zero."""
+
+[[exercises]]
+name = "field2"
+path = "exercises/stark_pre/field2.rs"
+mode = "test"
+hint = """
+`pow` is a loop with `mul`. `inv` is one line: a^(P-2) * a = a^(P-1) = 1."""
+
+[[exercises]]
+name = "poly1"
+path = "exercises/stark_pre/poly1.rs"
+mode = "test"
+hint = """
+Go through the coefficients from last to first: total = add(mul(total, x), c)."""
+
+[[exercises]]
+name = "poly2"
+path = "exercises/stark_pre/poly2.rs"
+mode = "test"
+hint = """
+Two nested loops. Inside, multiply `term` by [sub(0, xs[j]), 1] and scale it by
+inv(sub(xs[i], xs[j])). Skip j == i."""
+
+[[exercises]]
+name = "domain1"
+path = "exercises/stark_pre/domain1.rs"
+mode = "test"
+hint = """
+`order` searches n = 1, 2, 3, ... for the first pow(a, n) == 1. Both domains are
+lists of powers."""
+
+[[exercises]]
+name = "division1"
+path = "exercises/stark_pre/division1.rs"
+mode = "test"
+hint = """
+For p = [c0, c1, c2], start with carry = c2, then carry * a + c1, then
+carry * a + c0. The last carry is r; the others are q, highest first."""
+
+# STARK INTRO (Rust)
+
+[[exercises]]
+name = "trace1"
+path = "exercises/stark_intro/trace1.rs"
+mode = "test"
+hint = """
+Each new row is add(mul(x, x), 1) of the row before. For `is_valid`, check every
+neighbouring pair and then the last row."""
+
+[[exercises]]
+name = "constraint1"
+path = "exercises/stark_intro/constraint1.rs"
+mode = "test"
+hint = """
+Build the numerator with `shift`, `mul`, `add` and `scale`, the denominator by
+multiplying factors like [sub(0, 22), 1], then call `divide`."""
+
+[[exercises]]
+name = "merkle1"
+path = "exercises/stark_intro/merkle1.rs"
+mode = "test"
+hint = """
+Start with the list of leaf hashes and replace it with the list of parent hashes
+until its length is 1."""
+
+[[exercises]]
+name = "merkle2"
+path = "exercises/stark_intro/merkle2.rs"
+mode = "test"
+hint = """
+Position i has sibling i ^ 1 and parent i / 2. When i is even the node is the
+left input of node_hash."""
+
+[[exercises]]
+name = "transcript1"
+path = "exercises/stark_intro/transcript1.rs"
+mode = "test"
+hint = """
+Both functions replace self.state with a hash of the old state and one more
+string. `draw` then reduces the 32 bytes of the new state modulo n."""
+
+[[exercises]]
+name = "deep1"
+path = "exercises/stark_intro/deep1.rs"
+mode = "test"
+hint = """
+For each pair (x, t(x)): mul(sub(t, v), inv(sub(x, z)))."""
+
+[[exercises]]
+name = "fri1"
+path = "exercises/stark_intro/fri1.rs"
+mode = "test"
+hint = """
+`fold_poly` pairs up coefficients with `chunks(2)`. `fold_pair` computes even and
+odd from the two values, then even + beta * odd."""
+
+[[exercises]]
+name = "fri2"
+path = "exercises/stark_intro/fri2.rs"
+mode = "test"
+hint = """
+values[i] pairs with values[i + half]. The new point is points[i] squared."""

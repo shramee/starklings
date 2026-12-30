@@ -99,6 +99,11 @@ impl Exercise {
         self.path.extension().is_some_and(|ext| ext == "rs")
     }
 
+    // The maths that comes before the STARK exercises.
+    pub fn is_stark_pre(&self) -> bool {
+        self.path.iter().any(|part| part == "stark_pre")
+    }
+
     pub fn build(&self) -> anyhow::Result<String> {
         if self.is_rust() {
             return cargo_test(&self.path, true);

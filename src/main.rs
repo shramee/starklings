@@ -64,6 +64,9 @@ struct VerifyArgs {
     #[argh(switch)]
     /// verify the Rust STARK exercises instead of the Cairo ones
     stark: bool,
+    #[argh(switch)]
+    /// verify the maths exercises, then the Rust STARK ones
+    stark_pre: bool,
 }
 
 #[derive(FromArgs, PartialEq, Debug)]
@@ -78,6 +81,9 @@ struct WatchArgs {
     #[argh(switch)]
     /// watch the Rust STARK exercises instead of the Cairo ones
     stark: bool,
+    #[argh(switch)]
+    /// watch the maths exercises, then the Rust STARK ones
+    stark_pre: bool,
 }
 
 #[derive(FromArgs, PartialEq, Debug)]
@@ -135,6 +141,9 @@ struct ListArgs {
     #[argh(switch)]
     /// list the Rust STARK exercises instead of the Cairo ones
     stark: bool,
+    #[argh(switch)]
+    /// list the maths exercises, then the Rust STARK ones
+    stark_pre: bool,
 }
 
 #[derive(FromArgs, PartialEq, Debug)]
@@ -178,7 +187,7 @@ fn main() {
     });
     match command {
         Subcommands::List(subargs) => {
-            let exercises = track(exercises, subargs.stark);
+            let exercises = track(exercises, subargs.stark, subargs.stark_pre);
             if !subargs.paths && !subargs.names {
                 println!("{:<17}\t{:<46}\t{:<7}", "Name", "Path", "Status");
             }
@@ -260,7 +269,7 @@ fn main() {
         }
 
         Subcommands::Verify(subargs) => {
-            let exercises = track(exercises, subargs.stark);
+            let exercises = track(exercises, subargs.stark, subargs.stark_pre);
             verify(&exercises, (0, exercises.len())).unwrap_or_else(|_| std::process::exit(1));
         }
 
@@ -285,11 +294,12 @@ fn main() {
 
         Subcommands::Watch(subargs) => {
             // Starting at a Rust exercise selects its track.
-            let stark = subargs.stark
-                || exercises
-                    .iter()
-                    .any(|e| e.is_rust() && Some(&e.name) == subargs.start.as_ref());
-            exercises = track(exercises, stark);
+            let start = exercises
+                .iter()
+                .find(|e| Some(&e.name) == subargs.start.as_ref());
+            let stark = subargs.stark || start.is_some_and(|e| e.is_rust());
+            let stark_pre = subargs.stark_pre || start.is_some_and(|e| e.is_stark_pre());
+            exercises = track(exercises, stark, stark_pre);
             if subargs.solutions {
                 exercises = exercises_solution(exercises);
             }
@@ -326,10 +336,17 @@ fn main() {
 }
 
 // The Cairo exercises and the Rust STARK exercises are separate tracks.
-fn track(exercises: Vec<Exercise>, stark: bool) -> Vec<Exercise> {
+// `stark_pre` puts the maths exercises in front of the STARK ones.
+fn track(exercises: Vec<Exercise>, stark: bool, stark_pre: bool) -> Vec<Exercise> {
     exercises
         .into_iter()
-        .filter(|e| e.is_rust() == stark)
+        .filter(|e| {
+            if e.is_stark_pre() {
+                stark_pre
+            } else {
+                e.is_rust() == (stark || stark_pre)
+            }
+        })
         .collect()
 }
 
